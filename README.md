@@ -2,7 +2,7 @@
 
 A cinematic, interactive website for Exotic Taste — a delivery-only cloud kitchen in Sector 49, Noida.
 
-[Order on Zomato](https://www.zomato.com/ncr/exotic-taste-sector-49-noida/order)
+[Live Site](https://exotic-taste.vercel.app) · [Order on Zomato](https://www.zomato.com/ncr/exotic-taste-sector-49-noida/order)
 
 ![Exotic Taste cinematic hero](docs/screenshots/hero.webp)
 

@@ -14,6 +14,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { ORDER_URL } from "@/data/menu";
 
+const SITE_URL = "https://exotic-taste.vercel.app";
 const SITE_TITLE = "Exotic Taste — Modern Indian Food, Noida";
 const SITE_DESCRIPTION =
   "Delivery-only cloud kitchen in Sector 49, Noida. Thalis, paneer, parathas, chaat and shakes — cooked to order and ordered on Zomato.";
@@ -82,6 +83,7 @@ export const Route = createRootRoute({
       { property: "og:title", content: SITE_TITLE },
       { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
       { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: SITE_TITLE },
@@ -89,6 +91,7 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#151412" },
     ],
     links: [
+      { rel: "canonical", href: SITE_URL },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
