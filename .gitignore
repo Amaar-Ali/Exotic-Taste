@@ -42,3 +42,5 @@ Thumbs.db
 # Misc
 .playwright-mcp
 *.tsbuildinfo
+
+.vercel
