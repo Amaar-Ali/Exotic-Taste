@@ -1,0 +1,311 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * Exotic Taste — design system.
+ * Palette: charcoal #151412, ivory #F4F0E8, stone #D8D0C2,
+ * taupe #A69D8E, brass #A88A52 (accent only), cocoa #2A211B.
+ */
+
+@theme inline {
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-charcoal: var(--charcoal);
+  --color-ivory: var(--ivory);
+  --color-stone: var(--stone);
+  --color-taupe: var(--taupe);
+  --color-brass: var(--brass);
+  --color-cocoa: var(--cocoa);
+}
+
+:root {
+  --radius: 2px;
+
+  --charcoal: oklch(0.185 0.006 70);
+  --ivory: oklch(0.951 0.012 85);
+  --stone: oklch(0.851 0.019 85);
+  --taupe: oklch(0.672 0.018 85);
+  --brass: oklch(0.615 0.061 78);
+  --cocoa: oklch(0.245 0.014 55);
+
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --card: var(--ivory);
+  --card-foreground: var(--charcoal);
+  --popover: var(--ivory);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--charcoal);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--stone);
+  --secondary-foreground: var(--charcoal);
+  --muted: oklch(0.918 0.014 85);
+  --muted-foreground: oklch(0.545 0.017 80);
+  --accent: var(--brass);
+  --accent-foreground: var(--ivory);
+  --destructive: oklch(0.51 0.17 27);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.855 0.014 85);
+  --input: oklch(0.855 0.014 85);
+  --ring: var(--brass);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--charcoal);
+    color: var(--ivory);
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.015em;
+}
+
+/* Small uppercase metadata / category labels */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Thin animated underline for editorial links */
+@utility rule-link {
+  position: relative;
+  display: inline-block;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover::after,
+  &[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+}
+
+@utility btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.9rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
+}
+
+@utility btn-dark {
+  @apply btn-base;
+  background: var(--charcoal);
+  color: var(--ivory);
+  &:hover {
+    background: var(--cocoa);
+  }
+}
+
+@utility btn-light {
+  @apply btn-base;
+  background: var(--ivory);
+  color: var(--charcoal);
+  &:hover {
+    background: var(--stone);
+  }
+}
+
+@utility btn-outline-dark {
+  @apply btn-base;
+  border-color: color-mix(in oklab, var(--charcoal) 35%, transparent);
+  color: var(--charcoal);
+  &:hover {
+    background: var(--charcoal);
+    color: var(--ivory);
+  }
+}
+
+@utility btn-outline-light {
+  @apply btn-base;
+  border-color: color-mix(in oklab, var(--ivory) 45%, transparent);
+  color: var(--ivory);
+  &:hover {
+    background: var(--ivory);
+    color: var(--charcoal);
+  }
+}
+
+@utility img-hover {
+  overflow: hidden;
+  & img {
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Food-inspired accents: controlled, never decorative wallpaper ───────── */
+:root {
+  --chilli: oklch(0.52 0.19 27);
+  --turmeric: oklch(0.78 0.14 85);
+  --coriander: oklch(0.55 0.09 145);
+  --saffron: oklch(0.72 0.15 60);
+  --pistachio: oklch(0.78 0.07 135);
+}
+
+@theme inline {
+  --color-chilli: var(--chilli);
+  --color-turmeric: var(--turmeric);
+  --color-coriander: var(--coriander);
+  --color-saffron: var(--saffron);
+  --color-pistachio: var(--pistachio);
+}
+
+/* Tiny editorial annotation used around food imagery */
+@utility annotation {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@utility vertical-label {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.625rem;
+}
+
+/* Arrow that travels forward on hover, spring-ish easing */
+@utility arrow-btn {
+  & .arrow {
+    display: inline-block;
+    transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  &:hover .arrow {
+    transform: translateX(7px);
+  }
+}
+
+@utility price-tick {
+  position: relative;
+  &:hover {
+    color: var(--chilli);
+  }
+}
+
+/* Hide the native cursor only inside opted-in interactive zones */
+@utility cursor-zone {
+  @media (hover: hover) and (pointer: fine) {
+    cursor: none;
+    & a,
+    & button {
+      cursor: none;
+    }
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Logo mark — tiny hover surprise */
+@utility logo-mark {
+  position: relative;
+  display: inline-block;
+  transition: letter-spacing 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 0.45;
+  }
+  &:hover {
+    letter-spacing: 0.04em;
+  }
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}
